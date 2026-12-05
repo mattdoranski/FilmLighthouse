@@ -21,6 +21,8 @@ export default function Home() {
 
   const featured = movies.find((movie) => movie.id === 7003) ?? movies[0];
 
+  const directors = Array.from(new Map(movies.map(movie => [movie.director.id, movie.director])).values())
+
   return (
     <>
       <section aria-label="Featured film" className="border-bottom pb-4 mb-4">
@@ -84,6 +86,28 @@ export default function Home() {
                     >
                       View Details
                     </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Movies" className="">
+        <div className="container py-4 py-md-5">
+          <div className="row g-4">
+            {directors.map((dir) => (
+              <div className="col-6 col-md-3" key={dir.id}>
+                <div className="card h-100">
+                  <img
+                    src={dir.imageUrl}
+                    alt={dir.name}
+                    className="card-img-top"
+                  />
+
+                  <div className="card-body d-flex flex-column">
+                    <h5 className="card-title">{dir.name}</h5>
                   </div>
                 </div>
               </div>

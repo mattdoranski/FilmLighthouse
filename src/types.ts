@@ -11,7 +11,7 @@ export interface Movie {
   genre: Genre
   audienceRating: AudienceRating
   director: Director
-  criticReviews: CriticReview[] | null // null on the list endpoint, filled on the detail endpoint
+  criticReviews: CriticReview[] | null
 }
 
 export interface Genre {
