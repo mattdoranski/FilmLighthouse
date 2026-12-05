@@ -59,6 +59,39 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-label="Movies" className="film-red">
+        <div className="container py-4 py-md-5">
+          <div className="row g-4">
+            {movies.map((movie) => (
+              <div className="col-6 col-md-3" key={movie.id}>
+                <div className="card h-100">
+                  <img
+                    src={movie.imageUrl}
+                    alt={movie.title}
+                    className="card-img-top"
+                  />
+
+                  <div className="card-body d-flex flex-column">
+                    <h5 className="card-title">{movie.title}</h5>
+
+                    <p className="card-text text-secondary small">
+                      {movie.genre.title}
+                    </p>
+
+                    <Link
+                      to={`/movies/${movie.id}`}
+                      className="btn btn-danger mt-auto"
+                    >
+                      View Details
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {movies.map((movie) => (
         <div key={movie.id} className="mb-4">
           <h2>{movie.title}</h2>
