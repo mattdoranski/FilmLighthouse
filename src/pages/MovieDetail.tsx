@@ -54,51 +54,53 @@ export default function MovieDetail() {
 
   return (
     <>
-      <h1>{movie.title}</h1>
-      <hr />
+      <div className="container py-4">
+        <h1>{movie.title}</h1>
+        <hr />
 
-      <div className="row">
-        <div className="col-md-3 mb-3">
-          <img src={movie.imageUrl} alt={movie.title} className="img-fluid" />
-        </div>
-
-        <div className="col-md-7 mb-3">
-          <dl>
-            <DetailRow label="Synopsis">
-              <span className="fs-6">{movie.synopsis}</span>
-            </DetailRow>
-            <DetailRow label="Genre">{movie.genre.title}</DetailRow>
-            <DetailRow label="Rating">{movie.audienceRating.title}</DetailRow>
-            <DetailRow label="Runtime">{formatRuntime(movie.runtime)}</DetailRow>
-            <DetailRow label="Release Date">{formatDate(movie.releaseDate)}</DetailRow>
-            <DetailRow label="Published Reviews">{reviews.length}</DetailRow>
-          </dl>
-          <Link to="/">Back to Browse</Link>
-        </div>
-
-        <div className="col-md-2 mb-3">
-          <h2 className="fs-6 fw-bold">Director</h2>
-          <p className="fs-5">{movie.director.name}</p>
-          <img
-            src={movie.director.imageUrl}
-            alt={movie.director.name}
-            className="img-fluid"
-          />
-        </div>
-      </div>
-
-      <h2 className="mt-4">Critic Reviews</h2>
-      {reviews.length > 0 ? (
-        reviews.map((review) => (
-          <div key={review.id} className="border-bottom py-3">
-            <strong>{review.user?.name ?? 'Anonymous critic'}</strong>
-            <span className="ms-2 text-secondary">{review.rating}/10</span>
-            <p className="mb-0">{review.description}</p>
+        <div className="row">
+          <div className="col-md-3 mb-3">
+            <img src={movie.imageUrl} alt={movie.title} className="img-fluid" />
           </div>
-        ))
-      ) : (
-        <p className="text-secondary">No reviews yet.</p>
-      )}
+
+          <div className="col-md-7 mb-3">
+            <dl>
+              <DetailRow label="Synopsis">
+                <span className="fs-6">{movie.synopsis}</span>
+              </DetailRow>
+              <DetailRow label="Genre">{movie.genre.title}</DetailRow>
+              <DetailRow label="Rating">{movie.audienceRating.title}</DetailRow>
+              <DetailRow label="Runtime">{formatRuntime(movie.runtime)}</DetailRow>
+              <DetailRow label="Release Date">{formatDate(movie.releaseDate)}</DetailRow>
+              <DetailRow label="Published Reviews">{reviews.length}</DetailRow>
+            </dl>
+            <Link to="/">Back to Browse</Link>
+          </div>
+
+          <div className="col-md-2 mb-3">
+            <h2 className="fs-6 fw-bold">Director</h2>
+            <p className="fs-5">{movie.director.name}</p>
+            <img
+              src={movie.director.imageUrl}
+              alt={movie.director.name}
+              className="img-fluid"
+            />
+          </div>
+        </div>
+
+        <h2 className="mt-4">Critic Reviews</h2>
+        {reviews.length > 0 ? (
+          reviews.map((review) => (
+            <div key={review.id} className="border-bottom py-3">
+              <strong>{review.user?.name ?? 'Anonymous critic'}</strong>
+              <span className="ms-2 text-secondary">{review.rating}/10</span>
+              <p className="mb-0">{review.description}</p>
+            </div>
+          ))
+        ) : (
+          <p className="text-secondary">No reviews yet.</p>
+        )}
+      </div>
     </>
   )
 }

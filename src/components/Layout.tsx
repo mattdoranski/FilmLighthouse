@@ -11,11 +11,11 @@ export default function Layout() {
         </nav>
       </header>
 
-      <main className="container flex-grow-1 py-4">
+      <main className="flex-grow-1">
         <Outlet />
       </main>
 
-      <footer className="border-top text-center text-secondary py-3">
+      <footer className="film-footer text-center text-secondary py-3">
         <img src="/FilmLighthouseBOLD.png" alt="" height="25" className="me-2" />
         &copy; {new Date().getFullYear()} Film Lighthouse
       </footer>

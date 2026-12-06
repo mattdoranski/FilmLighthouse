@@ -1,3 +1,5 @@
 .film-header { background: #2b2d42; color: white; border-bottom: 2px solid #2b2d42; }
 
-.film-red { background: #D90429; color: black; border-bottom: 2px solid #2b2d42;}
+.film-red { background: #D90429; color: black; border-bottom: 2px solid #2b2d42; border-top: 2px solid #2b2d42;}
+
+.film-footer { background: #2b2d42; color: white; border-top: #2b2d42; }

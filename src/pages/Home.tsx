@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { Movie } from '../types'
 import type { RatedMovie } from '../types'
+import type { Director } from '../types'
 import { Link } from 'react-router'
 
 function averageRating(movie: Movie): number | null {
@@ -54,8 +55,18 @@ export default function Home() {
       .catch(() => setRated(null))
   }, [movies])
 
-  if (error) return <p className="text-danger">Could not load movies: {error}</p>
-  if (!movies) return <p>Loading...</p>
+  if (error)
+    return (
+      <div className="container py-4">
+        <p className="text-danger">Could not load movies: {error}</p>
+      </div>
+    )
+  if (!movies)
+    return (
+      <div className="container py-4">
+        <p>Loading...</p>
+      </div>
+    )
 
   const featured = movies.find((movie) => movie.id === 7003) ?? movies[0];
 
@@ -66,40 +77,64 @@ export default function Home() {
     .sort((a, b) => b.avg - a.avg)
     .slice(0, 10)
 
+  const topDirectors = Array.from(
+    (rated ?? [])
+      .filter((x): x is { movie: Movie; avg: number } => x.avg !== null)
+      .reduce((map, { movie, avg }) => {
+        const entry = map.get(movie.director.id) ?? {
+          director: movie.director,
+          scores: [] as number[],
+        }
+        entry.scores.push(avg)
+        map.set(movie.director.id, entry)
+        return map
+      }, new Map<number, { director: Director; scores: number[] }>())
+      .values()
+  )
+    .map(({ director, scores }) => ({
+      director,
+      avg: scores.reduce((sum, n) => sum + n, 0) / scores.length,
+      filmCount: scores.length,
+    }))
+    .sort((a, b) => b.avg - a.avg)
+    .slice(0, 6)
+
   return (
     <>
     {/* Featured Film */}
       <section aria-label="Featured film" className="border-bottom pb-4 mb-4">
-        <div className="row g-4 align-items-stretch">
-          <div className="col-md-7">
-            <div className="ratio ratio-16x9 rounded overflow-hidden">
-              <img
-                src={featured.imageUrl}
-                alt={featured.title}
-                className="object-fit-cover"
-              />
-            </div>
-          </div>
-
-          <div className="col-md-5 d-flex flex-column justify-content-between">
-            <div>
-              <span className="badge text-bg-danger text-uppercase">Featured Film</span>
-              <h2 className="mt-3 text-uppercase fw-bold">{featured.title}</h2>
-              <p className="text-secondary">{featured.synopsis}</p>
-              <Link to={`/movies/${featured.id}`} className="btn btn-danger">
-                View Details
-              </Link>
+        <div className="container py-4">
+          <div className="row g-4 align-items-stretch">
+            <div className="col-md-7">
+              <div className="ratio ratio-16x9 rounded overflow-hidden">
+                <img
+                  src={featured.imageUrl}
+                  alt={featured.title}
+                  className="object-fit-cover"
+                />
+              </div>
             </div>
 
-            <div className="d-flex align-items-center justify-content-end gap-3 border-top pt-3 mt-3">
-              <span className="fw-semibold">{featured.director.name}</span>
-              <img
-                src={featured.director.imageUrl}
-                alt={featured.director.name}
-                width={56}
-                height={56}
-                className="rounded-circle object-fit-cover"
-              />
+            <div className="col-md-5 d-flex flex-column justify-content-between">
+              <div>
+                <span className="badge text-bg-danger text-uppercase">Featured Film</span>
+                <h2 className="mt-3 text-uppercase fw-bold">{featured.title}</h2>
+                <p className="text-secondary">{featured.synopsis}</p>
+                <Link to={`/movies/${featured.id}`} className="btn btn-danger">
+                  View Details
+                </Link>
+              </div>
+
+              <div className="d-flex align-items-center justify-content-end gap-3 border-top pt-3 mt-3">
+                <span className="fw-semibold">{featured.director.name}</span>
+                <img
+                  src={featured.director.imageUrl}
+                  alt={featured.director.name}
+                  width={56}
+                  height={56}
+                  className="rounded-circle object-fit-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -197,6 +232,56 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {topDirectors.length > 0 && (
+        <section aria-label="Top rated directors">
+          <div className="container py-4 py-md-5">
+            <h2 className="mb-4">Top Rated Directors</h2>
+            {topDirectors.map(({ director, avg, filmCount }) => (
+              <div key={director.id} className="row align-items-center mb-3">
+                <div className="col-5 col-md-4">
+                  <div className="d-flex align-items-center gap-2">
+                    <img
+                      src={director.imageUrl}
+                      alt={director.name}
+                      width={40}
+                      height={40}
+                      className="rounded-circle object-fit-cover flex-shrink-0"
+                    />
+                    <div className="text-truncate">
+                      <div className="fw-semibold text-truncate">{director.name}</div>
+                      <div className="small text-secondary">
+                        {filmCount} {filmCount === 1 ? 'film' : 'films'} rated
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-7 col-md-8">
+                  <div className="d-flex align-items-center gap-3">
+                    <div
+                      className="progress flex-grow-1"
+                      role="progressbar"
+                      aria-label={`${director.name} average critic rating`}
+                      aria-valuenow={avg}
+                      aria-valuemin={0}
+                      aria-valuemax={10}
+                      style={{ height: 24 }}
+                    >
+                      <div
+                        className="progress-bar bg-danger"
+                        style={{ width: `${(avg / 10) * 100}%` }}
+                      />
+                    </div>
+                    <span className="fw-semibold" style={{ minWidth: 70 }}>
+                      {avg.toFixed(1)} / 10
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   )
 }
