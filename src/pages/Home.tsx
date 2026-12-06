@@ -77,6 +77,8 @@ export default function Home() {
     .sort((a, b) => b.avg - a.avg)
     .slice(0, 10)
 
+  const avgById = new Map((rated ?? []).map((r) => [r.movie.id, r.avg]))
+
   const topDirectors = Array.from(
     (rated ?? [])
       .filter((x): x is { movie: Movie; avg: number } => x.avg !== null)
@@ -101,7 +103,6 @@ export default function Home() {
 
   return (
     <>
-    {/* Featured Film */}
       <section aria-label="Featured film" className="border-bottom pb-4 mb-4">
         <div className="container py-4">
           <div className="row g-4 align-items-stretch">
@@ -142,10 +143,12 @@ export default function Home() {
 
       <section aria-label="Movies" className="film-red">
         <div className="container py-4 py-md-5">
-          <div className="row g-4">
-            {movies.map((movie) => (
-              <div className="col-6 col-md-3" key={movie.id}>
-                <div className="card h-100">
+          <div className="d-flex flex-nowrap gap-3 overflow-x-auto pb-3">
+            {movies.map((movie) => {
+              const avg = avgById.get(movie.id)
+
+              return (
+                <div className="card flex-shrink-0" style={{ width: 200 }} key={movie.id}>
                   <img
                     src={movie.imageUrl}
                     alt={movie.title}
@@ -155,8 +158,14 @@ export default function Home() {
                   <div className="card-body d-flex flex-column">
                     <h5 className="card-title">{movie.title}</h5>
 
-                    <p className="card-text text-secondary small">
+                    <p className="card-text text-secondary small mb-1">
                       {movie.genre.title}
+                    </p>
+
+                    <p className="card-text fw-semibold">
+                      {avg === undefined ? ''
+                        : avg === null ? 'No ratings yet'
+                        : `${avg.toFixed(1)} / 10`}
                     </p>
 
                     <Link
@@ -167,8 +176,8 @@ export default function Home() {
                     </Link>
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -211,22 +220,17 @@ export default function Home() {
 
       <section aria-label="Directors" className="film-red">
         <div className="container py-4 py-md-5">
-          <div className="row g-4">
+          <div className="d-flex flex-nowrap gap-4 overflow-x-auto pb-3">
             {directors.map((dir) => (
-              <div className="col-6 col-md-2" key={dir.id}>
-                <div className="">
-                  <img
-                    src={dir.imageUrl}
-                    alt={dir.name}
-                    className="rounded-circle object-fit-cover"
-                    width="150"
-                    height="150"
-                  />
-
-                  <div className="card-body d-flex flex-column">
-                    <h5 className="card-title">{dir.name}</h5>
-                  </div>
-                </div>
+              <div className="flex-shrink-0 text-center" style= {{width: 150}} key={dir.id}>
+                <img
+                  src={dir.imageUrl}
+                  alt={dir.name}
+                  className="rounded-circle object-fit-cover"
+                  width="150"
+                  height="150"
+                />
+                <h5 className="mt-2 fs-6">{dir.name}</h5>
               </div>
             ))}
           </div>
