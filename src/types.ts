@@ -44,3 +44,8 @@ export interface CriticReview {
   createdDate: string // "YYYY-MM-DD"
   user: User
 }
+
+export interface RatedMovie {
+  movie: Movie
+  avg: number | null
+}
