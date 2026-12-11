@@ -13,7 +13,6 @@ function averageRating(movie: Movie): number | null {
 export default function Home() {
   const [movies, setMovies] = useState<Movie[] | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [featuredReview, setFeaturedReview] = useState<Movie | null>(null)
   const [rated, setRated] = useState<RatedMovie[] | null>(null)
 
   useEffect(() => {
@@ -25,20 +24,6 @@ export default function Home() {
       .then((data: Movie[]) => setMovies(data))
       .catch((err) => setError(err.message))
   }, [])
-
-  useEffect(() => {
-    if (!movies || movies.length === 0) return
-
-    const featuredId = (movies.find((m) => m.id === 7003) ?? movies[0]).id
-
-    fetch(`${import.meta.env.VITE_API_URL}/api/Movies/${featuredId}`)
-      .then((r) => {
-        if (!r.ok) throw new Error(`API returned ${r.status}`)
-        return r.json()
-      })
-      .then((data: Movie) => setFeaturedReview(data))
-      .catch(() => setFeaturedReview(null))
-  }, [movies])
 
   useEffect(() => {
     if (!movies) return
@@ -188,10 +173,10 @@ export default function Home() {
             <h2 className="mb-4">Top Rated Movies</h2>
             {topRated.map(({ movie, avg }) => (
               <div key={movie.id} className="row align-items-center mb-3">
-                <div className="col-4 col-md-3 text-truncate">
-                  <Link to={`/movies/${movie.id}`}>{movie.title}</Link>
+                <div className="col-5 col-md-4 text-truncate">
+                  <Link to={`/movies/${movie.id}`} className="link-body-emphasis text-decoration-none">{movie.title}</Link>
                 </div>
-                <div className="col-8 col-md-9">
+                <div className="col-7 col-md-8">
                   <div className="d-flex align-items-center gap-3">
                     <div
                       className="progress flex-grow-1"

@@ -87,20 +87,39 @@ export default function MovieDetail() {
             />
           </div>
         </div>
-
-        <h2 className="mt-4">Critic Reviews</h2>
-        {reviews.length > 0 ? (
-          reviews.map((review) => (
-            <div key={review.id} className="border-bottom py-3">
-              <strong>{review.user?.name ?? 'Anonymous critic'}</strong>
-              <span className="ms-2 text-secondary">{review.rating}/10</span>
-              <p className="mb-0">{review.description}</p>
-            </div>
-          ))
-        ) : (
-          <p className="text-secondary">No reviews yet.</p>
-        )}
       </div>
+
+      <section aria-label="Critic reviews" className="film-red">
+        <div className="container py-4 py-md-5">
+          <h2 className="mb-4 text-white">Critic Reviews</h2>
+          {reviews.length > 0 ? (
+            <div className="row g-4">
+              {reviews.map((review) => (
+                <div className="col-md-6" key={review.id}>
+                  <div className="card h-100 rounded-3 shadow-sm bg-white text-dark">
+                    <div className="card-body">
+                      <div className="d-flex justify-content-between align-items-center mb-2">
+                        <strong className="fs-5">
+                          {review.user?.name}
+                        </strong>
+                        <span className="badge text-bg-danger fs-6">
+                          {review.rating}/10
+                        </span>
+                      </div>
+                      <p className="card-text">{review.description}</p>
+                      <p className="small text-secondary mb-0">
+                        {formatDate(review.createdDate)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-white mb-0">No reviews yet.</p>
+          )}
+        </div>
+      </section>
     </>
   )
 }
