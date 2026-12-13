@@ -93,11 +93,13 @@ export default function Home() {
           <div className="row g-4 align-items-stretch">
             <div className="col-md-7">
               <div className="ratio ratio-16x9 rounded overflow-hidden">
-                <img
-                  src={featured.imageUrl}
-                  alt={featured.title}
-                  className="object-fit-cover"
-                />
+                <Link to={`/movies/${featured.id}`}>
+                  <img
+                    src={featured.imageUrl}
+                    alt={featured.title}
+                    className="w-100 h-100 object-fit-cover"
+                  />
+                </Link>
               </div>
             </div>
 
@@ -134,29 +136,24 @@ export default function Home() {
 
               return (
                 <div className="card flex-shrink-0" style={{ width: 200 }} key={movie.id}>
-                  <img
-                    src={movie.imageUrl}
-                    alt={movie.title}
-                    className="card-img-top"
-                  />
-
+                  <Link to={`/movies/${movie.id}`}>
+                    <img
+                      src={movie.imageUrl}
+                      alt={movie.title}
+                      className="card-img-top"
+                    />
+                  </Link>
                   <div className="card-body d-flex flex-column">
                     <h5 className="card-title">{movie.title}</h5>
-
                     <p className="card-text text-secondary small mb-1">
                       {movie.genre.title}
                     </p>
-
                     <p className="card-text fw-semibold">
                       {avg === undefined ? ''
                         : avg === null ? 'No ratings yet'
                         : `${avg.toFixed(1)} / 10`}
                     </p>
-
-                    <Link
-                      to={`/movies/${movie.id}`}
-                      className="btn btn-danger mt-auto"
-                    >
+                    <Link to={`/movies/${movie.id}`} className="btn btn-danger mt-auto">
                       View Details
                     </Link>
                   </div>
@@ -187,10 +184,7 @@ export default function Home() {
                       aria-valuemax={10}
                       style={{ height: 24 }}
                     >
-                      <div
-                        className="progress-bar bg-danger"
-                        style={{ width: `${(avg / 10) * 100}%` }}
-                      />
+                      <div className="progress-bar bg-danger" style={{ width: `${(avg / 10) * 100}%` }}/>
                     </div>
                     <span className="fw-semibold" style={{ minWidth: 70 }}>
                       {avg.toFixed(1)} / 10
@@ -256,10 +250,7 @@ export default function Home() {
                       aria-valuemax={10}
                       style={{ height: 24 }}
                     >
-                      <div
-                        className="progress-bar bg-danger"
-                        style={{ width: `${(avg / 10) * 100}%` }}
-                      />
+                      <div className="progress-bar bg-danger" style={{ width: `${(avg / 10) * 100}%` }}/>
                     </div>
                     <span className="fw-semibold" style={{ minWidth: 70 }}>
                       {avg.toFixed(1)} / 10
